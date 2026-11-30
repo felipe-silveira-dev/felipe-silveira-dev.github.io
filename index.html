@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio Pessoal de Felipe Silveira, Desenvolvedor Backend.">
+  <meta name="description" content="Portfólio de Felipe Silveira - Software Engineer | PHP, Laravel, Node.js, NestJS, React, TypeScript | SQL, Bancos de Dados, Arquitetura e IA.">
   <meta name="author" content="Felipe Silveira">
 
-  <title>Felipe Silveira - Desenvolvedor Backend</title>
+  <title>Felipe Silveira | Software Engineer</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -16,61 +16,50 @@
   <script>
     // Configuração do Tailwind com a paleta de cores do Atlassian Design System
     tailwind.config = {
-      darkMode: 'class', // Habilita o dark mode baseado em classe
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            // As variáveis --ds-* foram mapeadas para nomes semânticos
-            // https://atlassian.design/foundations/color-new
-
-            // Cores de Superfície (Backgrounds)
             surface: {
-              DEFAULT: '#FFFFFF',        // --ds-surface (Light)
-              dark: '#1F1F21',           // --ds-surface (Dark)
-              raised: '#F7F8F9',         // Fundo sutilmente elevado (Light)
-              'raised-dark': '#242528',  // --ds-surface-raised (Dark)
+              DEFAULT: '#FFFFFF',
+              dark: '#1F1F21',
+              raised: '#F7F8F9',
+              'raised-dark': '#242528',
             },
-
-            // Cores de Texto
             text: {
-              DEFAULT: '#172B4D',         // --ds-text (Light)
-              dark: '#BFC1C4',           // --ds-text (Dark)
-              subtle: '#5E6C84',         // Texto mais claro (Light)
-              'subtle-dark': '#A9ABAF',   // --ds-text-subtle (Dark)
+              DEFAULT: '#172B4D',
+              dark: '#BFC1C4',
+              subtle: '#5E6C84',
+              'subtle-dark': '#A9ABAF',
             },
-
-            // Cores de Borda
             border: {
-              DEFAULT: '#dfe1e6',         // Borda padrão (Light)
-              dark: '#3d4043',           // Borda escura ajustada para visibilidade
+              DEFAULT: '#dfe1e6',
+              dark: '#3d4043',
             },
-
-            // Cor de Marca (Brand) para links e destaques
             brand: {
-              DEFAULT: '#0052CC',         // Destaque (Light)
-              dark: '#669DF1',           // --ds-link, --ds-text-brand (Dark)
+              DEFAULT: '#0052CC',
+              dark: '#669DF1',
             },
-
-            // Cores de Interação (Hover)
             interaction: {
-              'hover-subtle': '#F1F2F4',      // Hover sutil (Light)
-              'hover-subtle-dark': '#2B2C2F', // --ds-surface-hovered (Dark)
+              'hover-subtle': '#F1F2F4',
+              'hover-subtle-dark': '#2B2C2F',
             }
           }
         }
       }
     }
   </script>
-
 </head>
 
 <body class="bg-surface text-text font-sans antialiased dark:bg-surface-dark dark:text-text-dark">
 
-  <div class="md:grid md:grid-cols-[300px_1fr] min-h-screen">
+  <div class="md:grid md:grid-cols-[320px_1fr] min-h-screen">
 
+    <!-- Navegação Lateral -->
     <nav
-      class="bg-surface-raised dark:bg-surface-raised-dark md:h-screen md:sticky md:top-0 p-6 md:p-8 flex flex-col items-center text-center shadow-lg md:shadow-none">
+      class="bg-surface-raised dark:bg-surface-raised-dark md:h-screen md:sticky md:top-0 p-6 md:p-8 flex flex-col items-center text-center shadow-lg md:shadow-none border-r border-border dark:border-border-dark">
 
+      <!-- Botão Dark Mode -->
       <button id="toggleTheme" aria-label="Alternar tema"
         class="absolute top-4 right-4 md:relative md:top-auto md:right-auto md:mb-6 p-2 rounded-full text-text-subtle dark:text-text-subtle-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200 cursor-pointer">
         <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
@@ -87,322 +76,580 @@
         </svg>
       </button>
 
-      <div class="flex-grow flex flex-col items-center justify-center">
-        <div class="mb-8 w-full flex flex-col items-center">
+      <div class="flex-grow flex flex-col items-center justify-center w-full">
+        <div class="mb-6 w-full flex flex-col items-center">
           <img src="img/profile.jpg" alt="Foto de perfil de Felipe Silveira"
-            class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-brand dark:border-brand-dark mb-4 object-cover">
-          <h1 class="text-xl md:text-3xl text-text dark:text-text-dark">Felipe Silveira</h1>
-          <p class="text-base md:text-lg text-text-subtle dark:text-text-subtle-dark mt-1">Desenvolvedor Full Stack</p>
+            class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-brand dark:border-brand-dark mb-4 object-cover shadow-md">
+          <h1 class="text-xl md:text-2xl font-bold text-text dark:text-text-dark">Felipe Silveira</h1>
+          <p class="text-sm md:text-base font-semibold text-brand dark:text-brand-dark mt-1">Software Engineer</p>
+          <p class="text-xs text-text-subtle dark:text-text-subtle-dark mt-1 px-4 text-center">Backend, Dados & Inteligência Artificial</p>
         </div>
-        <ul class="list-none p-0 m-0 mb-8 w-full space-y-1 md:space-y-2">
+
+        <ul class="list-none p-0 m-0 mb-6 w-full space-y-1">
           <li><a href="#sobre"
-              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors duration-200">Sobre</a>
+              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Sobre</a>
           </li>
           <li><a href="#experiencias"
-              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors duration-200">Experiências</a>
-          </li>
-          <li><a href="#formacao"
-              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors duration-200">Formação</a>
+              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Experiências</a>
           </li>
           <li><a href="#habilidades"
-              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors duration-200">Habilidades</a>
+              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Habilidades</a>
+          </li>
+          <li><a href="#formacao"
+              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Formação & Certificações</a>
           </li>
           <li><a href="#projetos"
-              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors duration-200">Projetos</a>
+              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Projetos</a>
           </li>
           <li><a
               href="https://docs.google.com/document/d/e/2PACX-1vQs9BIyb39_k-H7xrf6mI9bsNCrTsdE9uK6p0-NSpJxs-QVIdC61xgRFt5TNz_vDsrc4UNO6s587h5A/pub"
               target="_blank"
-              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors duration-200">Meu
-              Currículo</a></li>
+              class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-brand dark:text-brand-dark hover:underline transition-colors duration-200">Meu
+              Currículo (PDF)</a></li>
         </ul>
       </div>
+
+      <!-- Links Sociais -->
       <div class="mt-auto w-full flex flex-col items-center pt-6 border-t border-border dark:border-border-dark">
-        <div class="flex items-center justify-center gap-x-4 md:gap-x-5">
+        <div class="flex items-center justify-center gap-x-5">
           <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/felipesilveirasp/" target="_blank" aria-label="LinkedIn"
+          <a href="https://www.linkedin.com/in/felipesilveirasp/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
             class="text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors">
-            <svg class="w-6 h-6 md:w-7 md:h-7 fill-current" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
               <path
                 d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
             </svg>
           </a>
 
           <!-- GitHub -->
-          <a href="https://github.com/felipe-silveira-dev" target="_blank" aria-label="GitHub"
+          <a href="https://github.com/felipe-silveira-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
             class="text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors">
-            <svg class="w-6 h-6 md:w-7 md:h-7 fill-current" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
               <path
                 d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
             </svg>
           </a>
 
           <!-- Medium -->
-          <a href="https://medium.com/@galdysilveira7" target="_blank" aria-label="Medium"
+          <a href="https://medium.com/@galdysilveira7" target="_blank" rel="noopener noreferrer" aria-label="Medium"
             class="text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark transition-colors">
-            <svg class="w-6 h-6 md:w-7 md:h-7 fill-current" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
               <path
                 d="M2.01 6.845c.008-.26-.075-.516-.231-.722L.118 3.354V3h6.23l4.807 10.518L15.245 3h5.952v.354l-1.655 1.583a.529.529 0 0 0-.202.506v12.972a.529.529 0 0 0 .202.506l1.612 1.583v.354H13.65v-.354l1.67-1.628c.164-.164.164-.213.164-.506V7.58L11.19 20.936h-.623L5.117 7.58v8.76a1.182 1.182 0 0 0 .323.974l2.174 2.634v.354H.088v-.354l2.174-2.634a1.12 1.12 0 0 0 .3-.974V6.845z" />
             </svg>
           </a>
         </div>
-
       </div>
     </nav>
 
-    <main class="p-6 md:p-10 lg:p-12">
+    <!-- Conteúdo Principal -->
+    <main class="p-6 md:p-10 lg:p-14 max-w-5xl">
+
+      <!-- Seção Sobre -->
       <section id="sobre"
-        class="min-h-screen flex flex-col justify-center items-start mb-10 md:mb-12 border-b border-border dark:border-border-dark pb-10 md:pb-12">
-        <h2
-          class="text-2xl md:text-7xl text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-2">
+        class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
+        
+        <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-text dark:text-text-dark tracking-tight mb-3">
           Felipe Silveira
         </h2>
 
-        <div class="flex flex-col gap-y-2 text-base md:text-xl text-text-subtle dark:text-text-subtle-dark mb-6">
-          <!-- Localização, Email -->
-          <div class="flex flex-col">
-            <div class="flex items-center text-">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2" viewBox="0 0 512 512" fill="currentColor">
-                <path d="M222,3.277C153.477,16.59,99.111,72.751,87.702,141.764c-6.79,41.231,1.13,81.857,21.702,116.271
-                    c2.35,3.928,4.199,7.011,8.39,14l0.967,1.613c41.753,69.614,59.977,101.895,79.073,142.806l38.825,83.218
-                    c7.659,16.416,31.001,16.419,38.664,0.004l34.965-74.901c19.287-41.357,37.562-74.11,79.19-144.553l1.062-1.797
-                    c6.181-10.459,9.139-15.472,12.673-21.482c15.271-25.943,23.445-55.54,23.445-86.29
-                    C426.659,63.541,329.368-17.545,222,3.277z M366.44,235.307c-3.518,5.984-6.466,10.977-12.631,21.41l-1.062,1.797
-                    c-42.326,71.624-61.063,105.204-81.123,148.219l-15.625,33.472l-19.5-41.795c-19.925-42.687-38.643-75.842-81.147-146.709
-                    l-0.967-1.613c-4.187-6.981-6.027-10.051-8.363-13.954c-15.428-25.808-21.358-56.232-16.222-87.425
-                    c8.504-51.443,49.357-93.645,100.331-103.549c80.922-15.693,153.862,45.096,153.862,125.49`
-                    C383.993,193.74,377.88,215.872,366.44,235.307z" />
-                <path d="M255.993,106.652c-35.355,0-64,28.645-64,64s28.645,64,64,64s64-28.645,64-64S291.348,106.652,255.993,106.652z
-                    M255.993,191.985c-11.791,0-21.333-9.542-21.333-21.333s9.542-21.333,21.333-21.333c11.791,0,21.333,9.542,21.333,21.333
-                    S267.784,191.985,255.993,191.985z" />
-              </svg>
-              <div class="flex md:flex-row md:space-x-2">
-                <span>São Paulo - Brasil |
-                </span> <span class="flex items-center text-brand"><a href="mailto:felipesilveirasp@gmail.com"
-                    class="hover:underline">felipesilveirasp@gmail.com</a></span>
-              </div>
-            </div>
+        <p class="text-lg sm:text-xl md:text-2xl font-semibold text-brand dark:text-brand-dark mb-4">
+          Software Engineer | PHP, Laravel, Node.js, React e TypeScript | SQL & Databases | Software Architecture | AI-Assisted Development
+        </p>
+
+        <!-- Informações de Contato / Localização -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-base text-text-subtle dark:text-text-subtle-dark mb-8">
+          <div class="flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1.5 text-brand dark:text-brand-dark" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+            </svg>
+            <span>Jundiaí – SP, Brasil</span>
+          </div>
+          <span class="text-border dark:text-border-dark hidden sm:inline">•</span>
+          <div class="flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1.5 text-brand dark:text-brand-dark" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+            </svg>
+            <a href="mailto:felipesilveirasp@gmail.com" class="text-brand dark:text-brand-dark hover:underline">felipesilveirasp@gmail.com</a>
           </div>
         </div>
 
-        <p class="text-base md:text-2xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-          Desenvolvedor Full Stack com 4 anos de experiência na construção de soluções web. Proficiente em PHP (Laravel), MySQL, Node.js (NestJS), React e Livewire, construindo sistemas limpos, escaláveis e de fácil manutenção, utilizando princípios sólidos de engenharia, processamento em segundo plano e arquiteturas orientadas a API.
-        </p>
+        <!-- Textos de Resumo e Posicionamento -->
+        <div class="space-y-4 text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark">
+          <p>
+            Sou profissional de tecnologia com aproximadamente <strong class="text-text dark:text-text-dark font-semibold">4 anos de experiência</strong> em desenvolvimento de software, atuando diretamente na construção, evolução e sustentação de aplicações web robustas e APIs de alta escala.
+          </p>
 
-        <p class="text-base md:text-2xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-          Experiência em refatoração de sistemas legados, otimização de performance e gerenciamento de infraestrutura. Dedicado a entregar software robusto e de alto valor através de engenharia sólida.
-        </p>
+          <p>
+            Ao longo da minha trajetória, enfrentei desafios complexos de engenharia de software: desde a concepção e entrega de novas funcionalidades até a investigação profunda de gargalos de performance, resolução de consultas <strong class="text-text dark:text-text-dark font-semibold">N+1</strong>, otimização de queries SQL complexas e refatoração estratégica de sistemas legados.
+          </p>
+
+          <p>
+            Possuo sólida proficiência em <strong class="text-text dark:text-text-dark font-semibold">PHP, Laravel, Node.js, NestJS, React e TypeScript</strong>, além de consistente experiência com modelagem e administração de bancos relacionais e NoSQL, incluindo <strong class="text-text dark:text-text-dark font-semibold">MySQL, PostgreSQL, SQL Server e MongoDB</strong>.
+          </p>
+
+          <p>
+            Minha bagagem prática inclui o desenvolvimento de soluções com suporte a <strong class="text-text dark:text-text-dark font-semibold">PWAs, sincronização e armazenamento offline (IndexedDB)</strong>, além de integração de APIs e serviços de transmissão de vídeo.
+          </p>
+
+          <p>
+            Atualmente, aprofundo meus conhecimentos em <strong class="text-text dark:text-text-dark font-semibold">Engenharia da Computação</strong>, arquitetura de sistemas e Inteligência Artificial. Integro ferramentas de <strong class="text-text dark:text-text-dark font-semibold">IA generativa e agentes autônomos</strong> no meu fluxo contínuo de desenvolvimento, acelerando processos de análise de requisitos, implementação, testes unitários/integrados, refatoração e documentação técnica.
+          </p>
+
+          <p class="font-medium text-text dark:text-text-dark">
+            Gosto de entender como as coisas funcionam por baixo dos panos, investigar problemas complexos e construir soluções que gerem valor real aos usuários e ao negócio.
+          </p>
+        </div>
+
+        <!-- Principais Interesses -->
+        <div class="mt-8 w-full pt-6 border-t border-border dark:border-border-dark">
+          <h3 class="text-sm uppercase tracking-wider font-semibold text-text dark:text-text-dark mb-3">Principais Interesses</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Engenharia de Software</span>
+            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Backend & APIs</span>
+            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Arquitetura de Software</span>
+            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Bancos de Dados & SQL</span>
+            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Inteligência Artificial & Agentes</span>
+            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Automação</span>
+            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Sistemas Distribuídos</span>
+          </div>
+        </div>
+
       </section>
 
+
+      <!-- Seção Experiências -->
       <section id="experiencias"
-        class="min-h-screen flex flex-col justify-center items-start mb-10 md:mb-12 border-b border-border dark:border-border-dark pb-10 md:pb-12">
-        <h2
-          class="text-2xl md:text-7xl text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6">
-          Experiências</h2>
-        <div class="w-full space-y-8">
-
-          <!-- Eduzz -->
-          <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <h3 class="text-lg md:text-3xl font-semibold text-text dark:text-text-dark">Desenvolvedor Fullstack</h3>
-              <span class="text-lg text-text-subtle dark:text-text-subtle-dark sm:ml-4 mt-1 sm:mt-0">2022 —
-                Atualmente</span>
-            </div>
-            <p class="text-lg md:text-3xl font-medium text-brand dark:text-brand-dark mb-2">Eduzz</p>
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-              Desenvolvimento e sustentação de um ecossistema web de alta escala voltado para marketing digital e
-              educação.
-            </p>
-
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-              Atuação estratégica na refatoração de funcionalidades críticas ("Core") usando o Design Pattern
-              <strong>Strategy</strong>,
-              resultando em maior performance, melhor manutenibilidade e ganho de produtividade para os usuários.
-            </p>
-
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-              Modernização de interfaces front-end com <strong>ReactJS</strong>, focando usabilidade e experiência do
-              cliente.
-            </p>
-
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-0">
-              <strong>Tecnologias:</strong> PHP, Laravel, Node.js (NestJS), React, Docker, SQL, Livewire.
-            </p>
-            </p>
-          </div>
-
-          <!-- Disco7Vinil -->
-          <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <h3 class="text-lg md:text-3xl font-semibold text-text dark:text-text-dark">Analista de E-commerce</h3>
-              <span class="text-lg text-text-subtle dark:text-text-subtle-dark sm:ml-4 mt-1 sm:mt-0">2019 – 2022</span>
-            </div>
-            <p class="text-lg md:text-3xl font-medium text-brand dark:text-brand-dark mb-2">Disco7Vinil</p>
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-              Atuei como analista de e-commerce em um grande marketplace para colecionadores de mídia física.
-              Gerenciei todo o ciclo do produto, desde o cadastro e precificação até a logística, garantindo a
-              eficiência operacional.
-              Otimizei anúncios e processos, e utilizei inglês escrito para comunicação com clientes e parceiros.
-            </p>
-          </div>
-
-          <!-- BucoApp -->
-          <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <h3 class="text-lg md:text-3xl font-semibold text-text dark:text-text-dark">Desenvolvedor Fullstack (PJ)
-              </h3>
-              <span class="text-lg text-text-subtle dark:text-text-subtle-dark sm:ml-4 mt-1 sm:mt-0">2023 – 2023</span>
-            </div>
-            <p class="text-lg md:text-3xl font-medium text-brand dark:text-brand-dark mb-2">BucoApp</p>
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
-              <strong>Atividades:</strong> Desenvolvimento de novas funcionalidades e manutenção evolutiva da plataforma web; refatoração de componentes legados para modernização da arquitetura e melhoria da manutenibilidade do código.<br><br>
-              <strong>Boas práticas:</strong> Adoção dos princípios SOLID e de testes unitários para garantir estabilidade e qualidade das entregas em produção.<br><br>
-              <strong>Tecnologias:</strong> PHP, Laravel, MySQL, Postgres, Bootstrap, Git, Nginx.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      <section id="formacao"
-        class="min-h-screen flex flex-col justify-center items-start mb-10 md:mb-12 border-b border-border dark:border-border-dark pb-10 md:pb-12">
-        <h2
-          class="text-2xl md:text-7xl text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6">
-          Formação Acadêmica</h2>
-        <div class="w-full space-y-8">
-
-          <!-- Engenharia da Computação -->
-          <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <h3 class="text-lg md:text-3xl font-semibold text-text dark:text-text-dark">Graduando em Engenharia da
-                Computação</h3>
-              <span class="text-lg text-text-subtle dark:text-text-subtle-dark sm:ml-4 mt-1 sm:mt-0">2023 – 2027</span>
-            </div>
-            <p class="text-lg md:text-3xl font-medium text-brand dark:text-brand-dark mb-2">Descomplica UniAmérica
-              Centro Universitário</p>
-          </div>
-
-        </div>
-      </section>
-
-      <section id="habilidades"
-        class="min-h-screen flex flex-col justify-center items-start px-6 pb-10 md:pb-12 border-b border-gray-300 dark:border-gray-700">
-        <h2
-          class="text-3xl md:text-7xl text-[#172B4D] dark:text-[#BFC1C4] border-b border-gray-300 dark:border-gray-700 pb-3 mb-6">
-          Habilidades
+        class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-8 w-full">
+          Experiência Profissional
         </h2>
 
-        <p class="text-base md:text-2xl leading-relaxed text-[#42526E] dark:text-[#A9ABAF] mb-8">
-          Estas são algumas das tecnologias com as quais tenho trabalhado no desenvolvimento de sistemas web e APIs.
-        </p>
+        <div class="w-full space-y-12">
 
-        <ul class="flex flex-wrap justify-center items-center gap-6 text-[#42526E] dark:text-[#A9ABAF]">
-          <li class="flex flex-col items-center">
-            <i class="devicon-php-plain colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">PHP</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-laravel-plain-wordmark colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">Laravel</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-livewire-plain-wordmark colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">Livewire</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-nodejs-plain-wordmark colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">NodeJS</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-nestjs-plain-wordmark colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">NestJS</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-typescript-plain colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">TypeScript</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-mysql-plain-wordmark colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">SQL</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-git-plain-wordmark colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">Git</span>
-          </li>
-          <li class="flex flex-col items-center">
-            <i class="devicon-postgresql-plain-wordmark colored text-6xl md:text-7xl"></i>
-            <span class="mt-2 text-sm md:text-base">PostgreSQL</span>
-          </li>
-        </ul>
+          <!-- Experiência 1: Eduzz -->
+          <div class="relative pl-0 sm:pl-4 border-l-0 sm:border-l-2 border-brand dark:border-brand-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvedor Full Stack</h3>
+              <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2022 – Atualmente</span>
+            </div>
+            <p class="text-lg sm:text-xl font-semibold text-brand dark:text-brand-dark mb-3">Eduzz</p>
+            <p class="text-sm sm:text-base text-text-subtle dark:text-text-subtle-dark mb-4 italic">
+              Atuação no desenvolvimento, evolução e sustentação de ecossistema web de alta escala para os segmentos de marketing digital e educação.
+            </p>
+
+            <ul class="space-y-3 text-base sm:text-lg text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
+              <li>
+                <strong class="text-text dark:text-text-dark">Otimização de performance:</strong> identificação e correção de problemas críticos de consultas N+1, otimização de queries SQL e melhoria sensível do desempenho de operações de banco de dados sob carga.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Refatoração de sistemas:</strong> reestruturação de funcionalidades centrais ("Core") e endpoints com problemas de latência, utilizando Design Patterns, com ênfase em <strong class="text-brand dark:text-brand-dark">Strategy</strong> e princípios SOLID para aprimorar organização, manutenibilidade e eficiência operacional.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Desenvolvimento de aplicações:</strong> implementação e evolução de novas funcionalidades, APIs REST e interfaces utilizando PHP, Laravel, Node.js, NestJS, React e TypeScript.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Engenharia de dados:</strong> criação de consultas SQL analíticas e complexas, manipulação de grandes volumes de dados, análise de relacionamentos, modelagem, otimização de índices e evolução de estruturas de bancos relacionais e NoSQL.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Integração de sistemas:</strong> arquitetura e sustentação de APIs e integração resiliente entre microsserviços e múltiplas tecnologias de persistência.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Inteligência Artificial:</strong> aplicação de ferramentas de IA generativa e agentes autônomos para apoiar análise de requisitos, implementação, cobertura de testes, revisão de código e documentação.
+              </li>
+            </ul>
+
+            <div class="mt-3 text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, Node.js, NestJS, React, TypeScript, MySQL, PostgreSQL, SQL Server, MongoDB, Docker, AWS.
+            </div>
+          </div>
+
+          <!-- Experiência 2: AlpaClass -->
+          <div class="relative pl-0 sm:pl-4 border-l-0 sm:border-l-2 border-brand dark:border-brand-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvimento de Plataforma Educacional</h3>
+              <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">Experiência Profissional</span>
+            </div>
+            <p class="text-lg sm:text-xl font-semibold text-brand dark:text-brand-dark mb-3">AlpaClass</p>
+
+            <ul class="space-y-3 text-base sm:text-lg text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
+              <li>
+                <strong class="text-text dark:text-text-dark">Aplicação PWA com React:</strong> desenvolvimento de interface responsiva e progressiva com foco na facilidade e agilidade de acesso a conteúdos educacionais.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Armazenamento offline & IndexedDB:</strong> implementação de mecanismos de armazenamento local e cache para permitir o download e reprodução de conteúdos em vídeo mesmo sem conexão à internet.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">APIs com Node.js:</strong> desenvolvimento de endpoints REST para orquestração de dados e autenticação de usuários.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Resolução de problemas de conectividade:</strong> investigação e resolução de falhas de sincronização, conectividade intermitente e concorrência no gerenciamento de downloads.
+              </li>
+            </ul>
+
+            <div class="mt-3 text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> React, Node.js, JavaScript, PWA, APIs REST, IndexedDB, Integração de Vídeo.
+            </div>
+          </div>
+
+          <!-- Experiência 3: BucoApp -->
+          <div class="relative pl-0 sm:pl-4 border-l-0 sm:border-l-2 border-brand dark:border-brand-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvedor Full Stack</h3>
+              <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2022 – 2023</span>
+            </div>
+            <p class="text-lg sm:text-xl font-semibold text-brand dark:text-brand-dark mb-3">BucoApp</p>
+
+            <ul class="space-y-3 text-base sm:text-lg text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
+              <li>
+                <strong class="text-text dark:text-text-dark">Modernização e manutenção evolutiva:</strong> evolução contínua da aplicação web médica/odontológica, com foco na refatoração e desacoplamento de componentes legados.
+              </li>
+              <li>
+                <strong class="text-text dark:text-text-dark">Engenharia e qualidade:</strong> aplicação rigorosa dos princípios SOLID e implementação de testes unitários para assegurar previsibilidade e confiabilidade em produção.
+              </li>
+            </ul>
+
+            <div class="mt-3 text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, MySQL, PostgreSQL, Bootstrap, Git, Nginx.
+            </div>
+          </div>
+
+        </div>
       </section>
 
 
-      <section id="projetos"
-        class="min-h-screen flex flex-col justify-center items-start mb-10 md:mb-12 border-b border-border dark:border-border-dark pb-10 md:pb-12">
-        <h2
-          class="text-2xl md:text-7xl text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6">
-          Projetos</h2>
+      <!-- Seção Habilidades -->
+      <section id="habilidades"
+        class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6 w-full">
+          Competências Técnicas
+        </h2>
 
-        <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-10">
-          Aqui estão alguns dos meus projetos mais recentes, que demonstram minhas habilidades em desenvolvimento web e
-          integração de sistemas. Cada projeto foi desenvolvido com foco em usabilidade, performance e escalabilidade.
+        <p class="text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-10">
+          Tecnologias, linguagens e ferramentas aplicadas diariamente na concepção, arquitetura e entrega de soluções escaláveis.
         </p>
+
+        <!-- Grade de Ícones Tecnológicos -->
+        <div class="w-full mb-12">
+          <ul class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6 sm:gap-8 text-center text-text-subtle dark:text-text-subtle-dark">
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-php-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">PHP</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-laravel-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Laravel</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-nodejs-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Node.js</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-nestjs-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">NestJS</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-typescript-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">TypeScript</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-javascript-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">JavaScript</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-react-original colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">React</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-python-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Python</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-mysql-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">MySQL</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-postgresql-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">PostgreSQL</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-mongodb-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">MongoDB</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-microsoftsqlserver-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">SQL Server</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-docker-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Docker</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-amazonwebservices-plain-wordmark colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">AWS</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-nginx-original colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Nginx</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-git-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Git</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-livewire-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Livewire</span>
+            </li>
+            <li class="flex flex-col items-center p-3 rounded-lg hover:bg-surface-raised dark:hover:bg-surface-raised-dark transition">
+              <i class="devicon-tailwindcss-plain colored text-5xl sm:text-6xl"></i>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-text dark:text-text-dark">Tailwind CSS</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Categorização Detalhada para Recrutadores Técnicos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+          
+          <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Backend & Linguagens</h3>
+            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+              PHP (Laravel), Node.js, NestJS, TypeScript, JavaScript, Python, APIs REST, Arquitetura MVC e Modular.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Bancos de Dados & Dados</h3>
+            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+              MySQL, PostgreSQL, SQL Server, MongoDB, SQL avançado, modelagem de dados, otimização de queries, identificação de N+1 e índices.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Frontend & Aplicações Web</h3>
+            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+              React, TypeScript, PWA, IndexedDB, Livewire, Blade, componentes reutilizáveis, Tailwind CSS e Bootstrap.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Engenharia de Software & Práticas</h3>
+            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+              SOLID, Design Patterns (Strategy, Factory, etc.), testes automatizados unitários, refatoração de sistemas e revisão de código.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Infraestrutura & Observabilidade</h3>
+            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+              Docker, AWS, Nginx, Git, Sentry, monitoramento, logs e métricas de desempenho.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Inteligência Artificial Aplicada</h3>
+            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+              Desenvolvimento de software assistido por IA generativa, agentes autônomos, engenharia de prompt e automação de fluxos de engenharia.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- Seção Formação Acadêmica & Certificações -->
+      <section id="formacao"
+        class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-8 w-full">
+          Formação Acadêmica & Certificações
+        </h2>
 
         <div class="w-full space-y-10">
 
-          <!-- Projeto 1 -->
+          <!-- Graduação -->
           <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <a href="https://sobrecartola.com.br" target="_blank" class="hover:underline">
-                <h3 class="text-lg md:text-3xl font-semibold text-brand dark:text-brand-dark">Sobre Cartola</h3>
-              </a>
+            <h3 class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Formação Acadêmica</h3>
+            <div class="p-6 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+              <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
+                <h4 class="text-xl sm:text-2xl font-bold text-text dark:text-text-dark">Bacharelado em Engenharia da Computação</h4>
+                <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2023 – 2027 (Previsão)</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-text-subtle dark:text-text-subtle-dark">
+                Centro Universitário União das Américas (UNIAMÉRICA-DESCOMPLICA)
+              </p>
             </div>
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark">
-              Ferramenta de análise de desempenho de jogadores do Cartola FC, desenvolvida com Laravel e Inertia | React.
-            </p>
           </div>
 
-          <!-- Projeto 2 -->
+          <!-- Certificações -->
           <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <a href="https://github.com/galdysoftwares/silveira" target="_blank" class="hover:underline">
-                <h3 class="text-lg md:text-3xl font-semibold text-brand dark:text-brand-dark">YouTube Video Summary</h3>
-              </a>
+            <h3 class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Certificações & Qualificações</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+                <div class="flex justify-between items-baseline mb-1">
+                  <h4 class="text-lg font-bold text-text dark:text-text-dark">Stripe Professional Payments Developer</h4>
+                </div>
+                <p class="text-sm font-semibold text-brand dark:text-brand-dark mb-2">Stripe</p>
+                <p class="text-xs text-text-subtle dark:text-text-subtle-dark">
+                  Validade: Junho de 2026 – Junho de 2028
+                </p>
+              </div>
+
+              <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+                <div class="flex justify-between items-baseline mb-1">
+                  <h4 class="text-lg font-bold text-text dark:text-text-dark">Desenvolvedor Web Full Stack</h4>
+                </div>
+                <p class="text-sm font-semibold text-brand dark:text-brand-dark mb-2">Generation Brasil (Turma 52)</p>
+                <p class="text-xs text-text-subtle dark:text-text-subtle-dark">
+                  Concluído em Junho de 2022 • Competências principais: Java e React
+                </p>
+              </div>
+
             </div>
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark">
-              Ferramenta de resumo de vídeos do YouTube com inteligencia artificial.
-            </p>
           </div>
 
-          <!-- Projeto 3 -->
+          <!-- Idiomas -->
           <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <a href="https://github.com/felipe-silveira-dev/crm" target="_blank" class="hover:underline">
-                <h3 class="text-lg md:text-3xl font-semibold text-brand dark:text-brand-dark">CRM - Gestão de Clientes
-                </h3>
-              </a>
+            <h3 class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Idiomas</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark flex justify-between items-center">
+                <span class="font-bold text-text dark:text-text-dark">Português</span>
+                <span class="text-sm font-medium text-text-subtle dark:text-text-subtle-dark">Nativo</span>
+              </div>
+              <div class="p-4 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark flex justify-between items-center">
+                <span class="font-bold text-text dark:text-text-dark">Inglês</span>
+                <span class="text-sm font-medium text-text-subtle dark:text-text-subtle-dark">Intermediário (leitura e escrita técnica)</span>
+              </div>
             </div>
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark">
-              Sistema para gerenciamento de clientes e oportunidades.
-            </p>
-          </div>
-
-          <!-- Projeto 4 -->
-          <div>
-            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <a href="https://github.com/felipe-silveira-dev/mary" target="_blank" class="hover:underline">
-                <h3 class="text-lg md:text-3xl font-semibold text-brand dark:text-brand-dark">Mary UI</h3>
-              </a>
-            </div>
-            <p class="text-base md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark">
-              Conjunto de componentes Blade para Livewire 3 com daisyUI + Tailwind.
-            </p>
           </div>
 
         </div>
       </section>
 
+
+      <!-- Seção Projetos -->
+      <section id="projetos"
+        class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6 w-full">
+          Projetos em Destaque
+        </h2>
+
+        <p class="text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-10">
+          Projetos autorais e soluções com foco em arquitetura consistente, qualidade de código, integração de APIs e performance.
+        </p>
+
+        <div class="w-full space-y-8">
+
+          <!-- Projeto Destaque: Sistema PDV para Lojas de Discos -->
+          <div class="p-6 rounded-2xl border-2 border-brand dark:border-brand-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark">
+                Sistema PDV para Lojas de Discos
+              </h3>
+              <span class="text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded-full bg-brand/10 text-brand dark:text-brand-dark border border-brand/20 mt-1 sm:mt-0">
+                Projeto Próprio em Desenvolvimento
+              </span>
+            </div>
+            
+            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
+              Concepção e desenvolvimento completo de um sistema de Ponto de Venda (PDV) sob medida para lojas independentes de discos de vinil. O projeto engloba:
+            </p>
+
+            <ul class="space-y-2 text-sm sm:text-base text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
+              <li>Modelagem relacional de dados e regras de negócio para gerenciamento de catálogo, controle fino de estoque e frente de caixa.</li>
+              <li>Integração robusta com a API pública do Discogs para consulta e enriquecimento automatizado dos metadados de lançamentos e edições de vinil.</li>
+              <li>Arquitetura modular no backend para desacoplamento de domínios e facilidade de manutenção e evolução do produto.</li>
+              <li>Interfaces amigáveis e reativas no frontend para agilidade nas operações de venda.</li>
+            </ul>
+
+            <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> NestJS, TypeScript, React, PostgreSQL, TypeORM, APIs REST.
+            </p>
+          </div>
+
+          <!-- Projeto 2: Sobre Cartola -->
+          <div class="p-6 rounded-2xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
+              <a href="https://sobrecartola.com.br" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                <h3 class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark flex items-center">
+                  Sobre Cartola
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </h3>
+              </a>
+            </div>
+            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+              Ferramenta web para análise estatística e visualização de desempenho de jogadores do Cartola FC, auxiliando na tomada de decisão estratégica de escalação.
+            </p>
+            <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> Laravel, Inertia.js, React, Tailwind CSS, MySQL.
+            </p>
+          </div>
+
+          <!-- Projeto 3: YouTube Video Summary -->
+          <div class="p-6 rounded-2xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
+              <a href="https://github.com/galdysoftwares/silveira" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                <h3 class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark flex items-center">
+                  YouTube Video Summary
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </h3>
+              </a>
+            </div>
+            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+              Ferramenta de processamento de linguagem natural e inteligência artificial para transcrição, síntese e extração rápida de tópicos-chave de vídeos do YouTube.
+            </p>
+            <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> Node.js, Inteligência Artificial / LLMs, APIs REST.
+            </p>
+          </div>
+
+          <!-- Projeto 4: Mary UI -->
+          <div class="p-6 rounded-2xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
+              <a href="https://github.com/felipe-silveira-dev/mary" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                <h3 class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark flex items-center">
+                  Mary UI
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </h3>
+              </a>
+            </div>
+            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+              Conjunto estilizado e acessível de componentes Blade para Livewire 3 utilizando daisyUI e Tailwind CSS para acelerar o desenvolvimento de interfaces no Laravel.
+            </p>
+            <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, Livewire 3, Tailwind CSS, Blade.
+            </p>
+          </div>
+
+          <!-- Projeto 5: CRM - Gestão de Clientes -->
+          <div class="p-6 rounded-2xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
+              <a href="https://github.com/felipe-silveira-dev/crm" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                <h3 class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark flex items-center">
+                  CRM - Gestão de Clientes
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </h3>
+              </a>
+            </div>
+            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+              Aplicação voltada para gerenciamento comercial, pipeline de vendas e acompanhamento completo do ciclo de vida de clientes e oportunidades.
+            </p>
+            <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
+              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, MySQL, APIs REST.
+            </p>
+          </div>
+
+        </div>
+      </section>
 
     </main>
 
@@ -414,7 +661,6 @@
     const sunIcon = document.getElementById('theme-icon-sun');
     const moonIcon = document.getElementById('theme-icon-moon');
 
-    // Verifica o tema salvo ou o padrão do sistema e aplica na carga da página
     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       document.documentElement.classList.add('dark');
       moonIcon.style.display = 'block';
@@ -426,7 +672,6 @@
     }
 
     toggleThemeButton.addEventListener('click', () => {
-      // Alterna o tema
       if (document.documentElement.classList.contains('dark')) {
         document.documentElement.classList.remove('dark');
         localStorage.theme = 'light';
