@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currículo - Felipe Silveira | Software Engineer</title>
+  <style>
+    :root {
+      --primary: #0f2d59;
+      --secondary: #1a56db;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --bg: #ffffff;
+      --border: #e5e7eb;
+      --tag-bg: #f3f4f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: #f8fafc;
+      line-height: 1.45;
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: #4b5563;
+    }
+
+    .btn-secondary:hover {
+      background-color: #374151;
+    }
+
+    /* Container de Folhas A4 */
+    .a4-container {
+      width: 210mm;
+      margin: 30px auto;
+    }
+
+    .page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 16mm 18mm;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    /* Cabeçalho */
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .role-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .contact-bar a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-bar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Seções */
+    section {
+      margin-bottom: 14px;
+    }
+
+    h2.section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-text {
+      font-size: 12px;
+      color: var(--text);
+      text-align: justify;
+      line-height: 1.5;
+    }
+
+    /* Competências */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: 11.5px;
+    }
+
+    .skill-category {
+      background: var(--tag-bg);
+      padding: 6px 9px;
+      border-radius: 5px;
+      border-left: 3px solid var(--secondary);
+    }
+
+    .skill-category strong {
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    /* Experiências e Itens */
+    .item {
+      margin-bottom: 11px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .item-company {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .item-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .item-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    ul.bullet-list {
+      list-style-type: square;
+      padding-left: 15px;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+
+    .tech-stack {
+      font-size: 11px;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+
+    .tech-stack strong {
+      color: var(--primary);
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fafafa;
+    }
+
+    .card-box h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .card-box p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Quebra de Página para Impressão */
+    @media print {
+      body {
+        background: transparent;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .a4-container {
+        width: 100%;
+        margin: 0;
+      }
+
+      .page {
+        width: 100%;
+        min-height: auto;
+        height: 297mm;
+        margin: 0;
+        padding: 14mm 16mm;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Ações (Apenas na tela) -->
+  <div class="toolbar">
+    <a href="index.html" class="btn btn-secondary">← Voltar ao Portfólio</a>
+    <a href="CURRICULO.pdf" download="Felipe_Silveira_Curriculo.pdf" class="btn btn-secondary">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+      </svg>
+      Baixar PDF Direto
+    </a>
+    <button class="btn" onclick="window.print()">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+        <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+      </svg>
+      Imprimir (Ctrl+P)
+    </button>
+  </div>
+
+  <div class="a4-container">
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 1: Perfil, Resumo, Skills e Eduzz   -->
+    <!-- ========================================== -->
+    <div class="page">
+      <header>
+        <h1>Felipe Silveira</h1>
+        <div class="role-title">Engenheiro de Software | Desenvolvimento, Dados e Inteligência Artificial</div>
+        <div class="contact-bar">
+          <span>📍 Jundiaí – SP, Brasil</span>
+          <span>✉️ <a href="mailto:felipesilveirasp@gmail.com">felipesilveirasp@gmail.com</a></span>
+          <span>🔗 <a href="https://www.linkedin.com/in/felipesilveirasp/" target="_blank">linkedin.com/in/felipesilveirasp</a></span>
+          <span>💻 <a href="https://github.com/felipe-silveira-dev" target="_blank">github.com/felipe-silveira-dev</a></span>
+          <span>🌐 <a href="https://felipe-silveira-dev.github.io/" target="_blank">felipe-silveira-dev.github.io</a></span>
+        </div>
+      </header>
+
+      <!-- Resumo Profissional -->
+      <section>
+        <h2 class="section-title">Resumo Profissional</h2>
+        <p class="summary-text">
+          Profissional de tecnologia com cerca de <strong>4 anos de experiência</strong> em engenharia de software, atuando na construção, evolução e sustentação de sistemas web e APIs de alta escala. Sólido domínio dos ecossistemas <strong>PHP (Laravel)</strong> e <strong>JavaScript/TypeScript (Node.js, NestJS, React)</strong>, com consistente atuação em bancos relacionais e NoSQL (<strong>MySQL, PostgreSQL, SQL Server e MongoDB</strong>).
+        </p>
+        <p class="summary-text" style="margin-top: 5px;">
+          Forte vivência na investigação de gargalos de performance, resolução de <strong>consultas N+1</strong>, otimização de queries SQL complexas e refatoração de sistemas legados orientada a <strong>Design Patterns (Strategy)</strong> e <strong>SOLID</strong>. Experiência na criação de <strong>PWAs com suporte offline (IndexedDB)</strong> e integração de vídeo. Graduando em <strong>Engenharia da Computação</strong>, incorporando ativamente ferramentas de <strong>IA generativa e agentes autônomos</strong> no ciclo de engenharia (requisitos, código, testes e documentação).
+        </p>
+      </section>
+
+      <!-- Competências Técnicas -->
+      <section>
+        <h2 class="section-title">Competências Técnicas</h2>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <strong>Backend & Linguagens:</strong><br>
+            PHP, Laravel, Node.js, NestJS, TypeScript, JavaScript, Python, APIs REST, Arquitetura MVC e Modular.
+          </div>
+          <div class="skill-category">
+            <strong>Bancos de Dados & SQL:</strong><br>
+            MySQL, PostgreSQL, SQL Server, MongoDB, otimização SQL, correção de consultas N+1, índices e modelagem.
+          </div>
+          <div class="skill-category">
+            <strong>Frontend & Aplicações Web:</strong><br>
+            React, TypeScript, PWA, IndexedDB, Livewire, Blade, componentes reutilizáveis, Tailwind CSS.
+          </div>
+          <div class="skill-category">
+            <strong>Engenharia de Software:</strong><br>
+            SOLID, Design Patterns (Strategy, Factory), testes unitários, refatoração de legados e Clean Code.
+          </div>
+          <div class="skill-category">
+            <strong>Infraestrutura & DevOps:</strong><br>
+            Docker, AWS, Nginx, Git, CI/CD básico, monitoramento, Sentry, logs e métricas.
+          </div>
+          <div class="skill-category">
+            <strong>Inteligência Artificial:</strong><br>
+            Desenvolvimento de software assistido por IA generativa, agentes autônomos, engenharia de prompt.
+          </div>
+        </div>
+      </section>
+
+      <!-- Experiência Profissional (Início) -->
+      <section>
+        <h2 class="section-title">Experiência Profissional</h2>
+
+        <!-- Eduzz -->
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <span class="item-title">Desenvolvedor Full Stack</span> — <span class="item-company">Eduzz</span>
+            </div>
+            <span class="item-date">2022 – Atualmente</span>
+          </div>
+          <div class="item-sub">Atuação no ecossistema web de alta escala voltado para os segmentos de marketing digital e educação.</div>
+          <ul class="bullet-list">
+            <li><strong>Otimização de performance & SQL:</strong> identificação e eliminação de problemas críticos de consultas N+1, otimização de queries SQL complexas, análise de planos de execução e índices para ganho de throughput de banco de dados.</li>
+            <li><strong>Refatoração de sistemas:</strong> reestruturação de funcionalidades core e endpoints com gargalos de latência, aplicando o Design Pattern <strong>Strategy</strong> e princípios SOLID para aumentar a manutenibilidade, testabilidade e eficiência do código.</li>
+            <li><strong>Desenvolvimento de aplicações & APIs:</strong> implementação e evolução de novas funcionalidades e interfaces modernas utilizando PHP, Laravel, Node.js, NestJS, React e TypeScript.</li>
+            <li><strong>Engenharia de dados:</strong> criação de queries analíticas, manipulação de grandes volumes de dados, modelagem e evolução de esquemas em bancos relacionais e NoSQL (MySQL, PostgreSQL, SQL Server e MongoDB).</li>
+            <li><strong>Integração de microsserviços:</strong> desenvolvimento e manutenção de APIs REST e integrações resilientes entre serviços e diferentes mecanismos de persistência.</li>
+            <li><strong>Engenharia assistida por IA:</strong> uso diário de ferramentas de IA generativa e agentes para acelerar análise de requisitos, refatoração, implementação de testes automatizados e documentação técnica.</li>
+          </ul>
+          <div class="tech-stack">
+            <strong>Tecnologias:</strong> PHP, Laravel, Node.js, NestJS, React, TypeScript, MySQL, PostgreSQL, SQL Server, MongoDB, Docker, AWS.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 2: AlpaClass, BucoApp, PDV, Formação-->
+    <!-- ========================================== -->
+    <div class="page">
+      <!-- Experiência Profissional (Continuação) -->
+      <section>
+        <h2 class="section-title">Experiência Profissional (Continuação)</h2>
+
+        <!-- AlpaClass -->
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <span class="item-title">Desenvolvimento de Plataforma Educacional</span> — <span class="item-company">AlpaClass</span>
+            </div>
+            <span class="item-date">Experiência Profissional</span>
+          </div>
+          <div class="item-sub">Plataforma escalável com foco na entrega e consumo contínuo de conteúdos educacionais em vídeo.</div>
+          <ul class="bullet-list">
+            <li><strong>PWA & Suporte Offline:</strong> desenvolvimento de aplicação PWA com React, implementando estratégias de cache e armazenamento local com <strong>IndexedDB</strong> para viabilizar download e reprodução de vídeos sem conexão.</li>
+            <li><strong>APIs com Node.js:</strong> implementação de endpoints REST para gerenciamento de usuários, conteúdos e permissões.</li>
+            <li><strong>Resolução de problemas de conectividade:</strong> diagnóstico e solução de concorrências, falhas de sincronização e gerenciamento de fila de downloads em redes móveis instáveis.</li>
+            <li><strong>Integração de streaming:</strong> conexão com provedores de vídeo garantindo entrega rápida e segura.</li>
+          </ul>
+          <div class="tech-stack">
+            <strong>Tecnologias:</strong> React, Node.js, JavaScript, PWA, APIs REST, IndexedDB, Streaming de Vídeo.
+          </div>
+        </div>
+
+        <!-- BucoApp -->
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <span class="item-title">Desenvolvedor Full Stack</span> — <span class="item-company">BucoApp</span>
+            </div>
+            <span class="item-date">2022 – 2023</span>
+          </div>
+          <div class="item-sub">Plataforma web para profissionais das áreas médica e odontológica.</div>
+          <ul class="bullet-list">
+            <li><strong>Modernização e sustentação:</strong> refatoração de componentes legados focando em desacoplamento e manutenibilidade.</li>
+            <li><strong>Boas práticas de engenharia:</strong> adoção de princípios SOLID e escrita de testes unitários para garantir estabilidade e previsibilidade nas entregas em produção.</li>
+          </ul>
+          <div class="tech-stack">
+            <strong>Tecnologias:</strong> PHP, Laravel, MySQL, PostgreSQL, Bootstrap, Git, Nginx.
+          </div>
+        </div>
+      </section>
+
+      <!-- Projeto em Destaque -->
+      <section>
+        <h2 class="section-title">Projeto em Destaque</h2>
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <span class="item-title">Sistema PDV para Lojas de Discos</span>
+            </div>
+            <span class="item-date">Projeto Autoral em Desenvolvimento</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Concepção e desenvolvimento de sistema completo de Ponto de Venda (PDV) sob medida para lojas independentes de discos de vinil.</li>
+            <li>Modelagem de dados relacional e regras de negócio para catálogo, precificação, controle de estoque e vendas.</li>
+            <li>Integração direta com a API pública do <strong>Discogs</strong> para busca e enriquecimento automático de metadados dos discos.</li>
+            <li>Arquitetura modular no backend com NestJS para facilitar testes, sustentação e desacoplamento de responsabilidades.</li>
+          </ul>
+          <div class="tech-stack">
+            <strong>Tecnologias:</strong> NestJS, TypeScript, React, PostgreSQL, TypeORM, APIs REST.
+          </div>
+        </div>
+      </section>
+
+      <!-- Formação Acadêmica -->
+      <section>
+        <h2 class="section-title">Formação Acadêmica</h2>
+        <div class="card-box" style="margin-bottom: 8px;">
+          <div class="item-header">
+            <h4>Bacharelado em Engenharia da Computação</h4>
+            <span class="item-date">2023 – 2027 (Previsão de conclusão)</span>
+          </div>
+          <p>Centro Universitário União das Américas (UNIAMÉRICA-DESCOMPLICA)</p>
+        </div>
+      </section>
+
+      <!-- Certificações & Qualificações -->
+      <section>
+        <h2 class="section-title">Certificações & Qualificações</h2>
+        <div class="grid-2col">
+          <div class="card-box">
+            <h4>Stripe Professional Payments Developer</h4>
+            <p><strong>Stripe</strong> • Validade: Junho/2026 – Junho/2028</p>
+          </div>
+          <div class="card-box">
+            <h4>Desenvolvedor Web Full Stack</h4>
+            <p><strong>Generation Brasil</strong> (Turma 52) • Junho/2022 (Java & React)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Idiomas -->
+      <section>
+        <h2 class="section-title">Idiomas</h2>
+        <div class="grid-2col">
+          <div class="card-box">
+            <h4>Português</h4>
+            <p>Nativo</p>
+          </div>
+          <div class="card-box">
+            <h4>Inglês</h4>
+            <p>Intermediário (leitura e escrita técnica com desenvoltura)</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
