@@ -59,22 +59,34 @@
     <nav
       class="bg-surface-raised dark:bg-surface-raised-dark md:h-screen md:sticky md:top-0 p-6 md:p-8 flex flex-col items-center text-center shadow-lg md:shadow-none border-r border-border dark:border-border-dark">
 
-      <!-- Botão Dark Mode -->
-      <button id="toggleTheme" aria-label="Alternar tema"
-        class="absolute top-4 right-4 md:relative md:top-auto md:right-auto md:mb-6 p-2 rounded-full text-text-subtle dark:text-text-subtle-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200 cursor-pointer">
-        <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-          class="w-5 h-5 hidden">
-          <path
-            d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.811 17.834a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6.25 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016.25 12zM6.166 7.811a.75.75 0 00-1.06 1.061l1.59 1.591a.75.75 0 001.061-1.06l-1.59-1.591z">
-          </path>
-        </svg>
-        <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-          class="w-5 h-5 hidden">
-          <path fill-rule="evenodd"
-            d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-3.51 1.713-6.636 4.362-8.532a.75.75 0 01.819.162z"
-            clip-rule="evenodd"></path>
-        </svg>
-      </button>
+      <!-- Controles de Idioma e Tema -->
+      <div class="absolute top-4 right-4 md:relative md:top-auto md:right-auto md:mb-6 flex items-center gap-2">
+        <div
+          class="inline-flex items-center rounded-full border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-0.5 text-xs font-semibold"
+          role="group" aria-label="Selecionar idioma / Select language">
+          <button type="button" id="lang-pt" data-set-lang="pt"
+            class="px-2.5 py-1 rounded-full transition-colors duration-200 cursor-pointer">PT</button>
+          <button type="button" id="lang-en" data-set-lang="en"
+            class="px-2.5 py-1 rounded-full transition-colors duration-200 cursor-pointer">EN</button>
+        </div>
+
+        <!-- Botão Dark Mode -->
+        <button id="toggleTheme" aria-label="Alternar tema"
+          class="p-2 rounded-full text-text-subtle dark:text-text-subtle-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200 cursor-pointer">
+          <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            class="w-5 h-5 hidden">
+            <path
+              d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.811 17.834a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6.25 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016.25 12zM6.166 7.811a.75.75 0 00-1.06 1.061l1.59 1.591a.75.75 0 001.061-1.06l-1.59-1.591z">
+            </path>
+          </svg>
+          <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            class="w-5 h-5 hidden">
+            <path fill-rule="evenodd"
+              d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-3.51 1.713-6.636 4.362-8.532a.75.75 0 01.819.162z"
+              clip-rule="evenodd"></path>
+          </svg>
+        </button>
+      </div>
 
       <div class="flex-grow flex flex-col items-center justify-center w-full">
         <div class="mb-6 w-full flex flex-col items-center">
@@ -82,28 +94,28 @@
             class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-brand dark:border-brand-dark mb-4 object-cover shadow-md">
           <h1 class="text-xl md:text-2xl font-bold text-text dark:text-text-dark">Felipe Silveira</h1>
           <p class="text-sm md:text-base font-semibold text-brand dark:text-brand-dark mt-1">Software Engineer</p>
-          <p class="text-xs text-text-subtle dark:text-text-subtle-dark mt-1 px-4 text-center">Backend, Dados & Inteligência Artificial</p>
+          <p data-i18n="nav.tagline" class="text-xs text-text-subtle dark:text-text-subtle-dark mt-1 px-4 text-center">Backend, Dados & Inteligência Artificial</p>
         </div>
 
         <ul class="list-none p-0 m-0 mb-6 w-full space-y-1">
-          <li><a href="#sobre"
+          <li><a href="#sobre" data-i18n="nav.about"
               class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Sobre</a>
           </li>
-          <li><a href="#experiencias"
+          <li><a href="#experiencias" data-i18n="nav.experience"
               class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Experiências</a>
           </li>
-          <li><a href="#habilidades"
+          <li><a href="#habilidades" data-i18n="nav.skills"
               class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Habilidades</a>
           </li>
-          <li><a href="#formacao"
+          <li><a href="#formacao" data-i18n="nav.education"
               class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Formação & Certificações</a>
           </li>
-          <li><a href="#projetos"
+          <li><a href="#projetos" data-i18n="nav.projects"
               class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-text-subtle dark:text-text-subtle-dark hover:text-brand dark:hover:text-brand-dark hover:bg-interaction-hover-subtle dark:hover:bg-interaction-hover-subtle-dark transition-colors duration-200">Projetos</a>
           </li>
           <li><a
               href="https://docs.google.com/document/d/e/2PACX-1vQs9BIyb39_k-H7xrf6mI9bsNCrTsdE9uK6p0-NSpJxs-QVIdC61xgRFt5TNz_vDsrc4UNO6s587h5A/pub"
-              target="_blank"
+              target="_blank" data-i18n="nav.resume"
               class="block py-2 px-3 rounded font-semibold text-sm md:text-base text-center text-brand dark:text-brand-dark hover:underline transition-colors duration-200">Meu
               Currículo (PDF)</a></li>
         </ul>
@@ -153,7 +165,7 @@
           Felipe Silveira
         </h2>
 
-        <p class="text-lg sm:text-xl md:text-2xl font-semibold text-brand dark:text-brand-dark mb-4">
+        <p data-i18n="about.headline" class="text-lg sm:text-xl md:text-2xl font-semibold text-brand dark:text-brand-dark mb-4">
           Software Engineer | PHP, Laravel, Node.js, React e TypeScript | SQL & Databases | Software Architecture | AI-Assisted Development
         </p>
 
@@ -163,7 +175,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1.5 text-brand dark:text-brand-dark" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
             </svg>
-            <span>Jundiaí – SP, Brasil</span>
+            <span data-i18n="about.location">Jundiaí – SP, Brasil</span>
           </div>
           <span class="text-border dark:text-border-dark hidden sm:inline">•</span>
           <div class="flex items-center">
@@ -177,42 +189,42 @@
 
         <!-- Textos de Resumo e Posicionamento -->
         <div class="space-y-4 text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark">
-          <p>
+          <p data-i18n="about.p1">
             Sou profissional de tecnologia com aproximadamente <strong class="text-text dark:text-text-dark font-semibold">4 anos de experiência</strong> em desenvolvimento de software, atuando diretamente na construção, evolução e sustentação de aplicações web robustas e APIs de alta escala.
           </p>
 
-          <p>
+          <p data-i18n="about.p2">
             Ao longo da minha trajetória, enfrentei desafios complexos de engenharia de software: desde a concepção e entrega de novas funcionalidades até a investigação profunda de gargalos de performance, resolução de consultas <strong class="text-text dark:text-text-dark font-semibold">N+1</strong>, otimização de queries SQL complexas e refatoração estratégica de sistemas legados.
           </p>
 
-          <p>
+          <p data-i18n="about.p3">
             Possuo sólida proficiência em <strong class="text-text dark:text-text-dark font-semibold">PHP, Laravel, Node.js, NestJS, React e TypeScript</strong>, além de consistente experiência com modelagem e administração de bancos relacionais e NoSQL, incluindo <strong class="text-text dark:text-text-dark font-semibold">MySQL, PostgreSQL, SQL Server e MongoDB</strong>.
           </p>
 
-          <p>
+          <p data-i18n="about.p4">
             Minha bagagem prática inclui o desenvolvimento de soluções com suporte a <strong class="text-text dark:text-text-dark font-semibold">PWAs, sincronização e armazenamento offline (IndexedDB)</strong>, além de integração de APIs e serviços de transmissão de vídeo.
           </p>
 
-          <p>
+          <p data-i18n="about.p5">
             Atualmente, aprofundo meus conhecimentos em <strong class="text-text dark:text-text-dark font-semibold">Engenharia da Computação</strong>, arquitetura de sistemas e Inteligência Artificial. Integro ferramentas de <strong class="text-text dark:text-text-dark font-semibold">IA generativa e agentes autônomos</strong> no meu fluxo contínuo de desenvolvimento, acelerando processos de análise de requisitos, implementação, testes unitários/integrados, refatoração e documentação técnica.
           </p>
 
-          <p class="font-medium text-text dark:text-text-dark">
+          <p data-i18n="about.p6" class="font-medium text-text dark:text-text-dark">
             Gosto de entender como as coisas funcionam por baixo dos panos, investigar problemas complexos e construir soluções que gerem valor real aos usuários e ao negócio.
           </p>
         </div>
 
         <!-- Principais Interesses -->
         <div class="mt-8 w-full pt-6 border-t border-border dark:border-border-dark">
-          <h3 class="text-sm uppercase tracking-wider font-semibold text-text dark:text-text-dark mb-3">Principais Interesses</h3>
+          <h3 data-i18n="about.interestsTitle" class="text-sm uppercase tracking-wider font-semibold text-text dark:text-text-dark mb-3">Principais Interesses</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Engenharia de Software</span>
+            <span data-i18n="about.int.se" class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Engenharia de Software</span>
             <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Backend & APIs</span>
-            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Arquitetura de Software</span>
-            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Bancos de Dados & SQL</span>
-            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Inteligência Artificial & Agentes</span>
-            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Automação</span>
-            <span class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Sistemas Distribuídos</span>
+            <span data-i18n="about.int.arch" class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Arquitetura de Software</span>
+            <span data-i18n="about.int.db" class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Bancos de Dados & SQL</span>
+            <span data-i18n="about.int.ai" class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Inteligência Artificial & Agentes</span>
+            <span data-i18n="about.int.auto" class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Automação</span>
+            <span data-i18n="about.int.dist" class="px-3 py-1 bg-surface-raised dark:bg-surface-raised-dark border border-border dark:border-border-dark rounded-full text-xs sm:text-sm font-medium text-text dark:text-text-dark">Sistemas Distribuídos</span>
           </div>
         </div>
 
@@ -222,7 +234,7 @@
       <!-- Seção Experiências -->
       <section id="experiencias"
         class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
-        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-8 w-full">
+        <h2 data-i18n="exp.title" class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-8 w-full">
           Experiência Profissional
         </h2>
 
@@ -231,87 +243,87 @@
           <!-- Experiência 1: Eduzz -->
           <div class="relative pl-0 sm:pl-4 border-l-0 sm:border-l-2 border-brand dark:border-brand-dark">
             <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvedor Full Stack</h3>
-              <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2022 – Atualmente</span>
+              <h3 data-i18n="exp.eduzz.role" class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvedor Full Stack</h3>
+              <span data-i18n="exp.eduzz.period" class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2022 – Atualmente</span>
             </div>
             <p class="text-lg sm:text-xl font-semibold text-brand dark:text-brand-dark mb-3">Eduzz</p>
-            <p class="text-sm sm:text-base text-text-subtle dark:text-text-subtle-dark mb-4 italic">
+            <p data-i18n="exp.eduzz.intro" class="text-sm sm:text-base text-text-subtle dark:text-text-subtle-dark mb-4 italic">
               Atuação no desenvolvimento, evolução e sustentação de ecossistema web de alta escala para os segmentos de marketing digital e educação.
             </p>
 
             <ul class="space-y-3 text-base sm:text-lg text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
-              <li>
+              <li data-i18n="exp.eduzz.b1">
                 <strong class="text-text dark:text-text-dark">Otimização de performance:</strong> identificação e correção de problemas críticos de consultas N+1, otimização de queries SQL e melhoria sensível do desempenho de operações de banco de dados sob carga.
               </li>
-              <li>
+              <li data-i18n="exp.eduzz.b2">
                 <strong class="text-text dark:text-text-dark">Refatoração de sistemas:</strong> reestruturação de funcionalidades centrais ("Core") e endpoints com problemas de latência, utilizando Design Patterns, com ênfase em <strong class="text-brand dark:text-brand-dark">Strategy</strong> e princípios SOLID para aprimorar organização, manutenibilidade e eficiência operacional.
               </li>
-              <li>
+              <li data-i18n="exp.eduzz.b3">
                 <strong class="text-text dark:text-text-dark">Desenvolvimento de aplicações:</strong> implementação e evolução de novas funcionalidades, APIs REST e interfaces utilizando PHP, Laravel, Node.js, NestJS, React e TypeScript.
               </li>
-              <li>
+              <li data-i18n="exp.eduzz.b4">
                 <strong class="text-text dark:text-text-dark">Engenharia de dados:</strong> criação de consultas SQL analíticas e complexas, manipulação de grandes volumes de dados, análise de relacionamentos, modelagem, otimização de índices e evolução de estruturas de bancos relacionais e NoSQL.
               </li>
-              <li>
+              <li data-i18n="exp.eduzz.b5">
                 <strong class="text-text dark:text-text-dark">Integração de sistemas:</strong> arquitetura e sustentação de APIs e integração resiliente entre microsserviços e múltiplas tecnologias de persistência.
               </li>
-              <li>
+              <li data-i18n="exp.eduzz.b6">
                 <strong class="text-text dark:text-text-dark">Inteligência Artificial:</strong> aplicação de ferramentas de IA generativa e agentes autônomos para apoiar análise de requisitos, implementação, cobertura de testes, revisão de código e documentação.
               </li>
             </ul>
 
             <div class="mt-3 text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, Node.js, NestJS, React, TypeScript, MySQL, PostgreSQL, SQL Server, MongoDB, Docker, AWS.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, Node.js, NestJS, React, TypeScript, MySQL, PostgreSQL, SQL Server, MongoDB, Docker, AWS.
             </div>
           </div>
 
           <!-- Experiência 2: AlpaClass -->
           <div class="relative pl-0 sm:pl-4 border-l-0 sm:border-l-2 border-brand dark:border-brand-dark">
             <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvimento de Plataforma Educacional</h3>
-              <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">Experiência Profissional</span>
+              <h3 data-i18n="exp.alpa.role" class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvimento de Plataforma Educacional</h3>
+              <span data-i18n="exp.alpa.period" class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">Experiência Profissional</span>
             </div>
             <p class="text-lg sm:text-xl font-semibold text-brand dark:text-brand-dark mb-3">AlpaClass</p>
 
             <ul class="space-y-3 text-base sm:text-lg text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
-              <li>
+              <li data-i18n="exp.alpa.b1">
                 <strong class="text-text dark:text-text-dark">Aplicação PWA com React:</strong> desenvolvimento de interface responsiva e progressiva com foco na facilidade e agilidade de acesso a conteúdos educacionais.
               </li>
-              <li>
+              <li data-i18n="exp.alpa.b2">
                 <strong class="text-text dark:text-text-dark">Armazenamento offline & IndexedDB:</strong> implementação de mecanismos de armazenamento local e cache para permitir o download e reprodução de conteúdos em vídeo mesmo sem conexão à internet.
               </li>
-              <li>
+              <li data-i18n="exp.alpa.b3">
                 <strong class="text-text dark:text-text-dark">APIs com Node.js:</strong> desenvolvimento de endpoints REST para orquestração de dados e autenticação de usuários.
               </li>
-              <li>
+              <li data-i18n="exp.alpa.b4">
                 <strong class="text-text dark:text-text-dark">Resolução de problemas de conectividade:</strong> investigação e resolução de falhas de sincronização, conectividade intermitente e concorrência no gerenciamento de downloads.
               </li>
             </ul>
 
             <div class="mt-3 text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> React, Node.js, JavaScript, PWA, APIs REST, IndexedDB, Integração de Vídeo.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> React, Node.js, JavaScript, PWA, <span data-i18n="common.restApis">APIs REST</span>, IndexedDB, <span data-i18n="exp.alpa.video">Integração de Vídeo</span>.
             </div>
           </div>
 
           <!-- Experiência 3: BucoApp -->
           <div class="relative pl-0 sm:pl-4 border-l-0 sm:border-l-2 border-brand dark:border-brand-dark">
             <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-1">
-              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvedor Full Stack</h3>
+              <h3 data-i18n="exp.buco.role" class="text-xl sm:text-2xl md:text-3xl font-bold text-text dark:text-text-dark">Desenvolvedor Full Stack</h3>
               <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2022 – 2023</span>
             </div>
             <p class="text-lg sm:text-xl font-semibold text-brand dark:text-brand-dark mb-3">BucoApp</p>
 
             <ul class="space-y-3 text-base sm:text-lg text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
-              <li>
+              <li data-i18n="exp.buco.b1">
                 <strong class="text-text dark:text-text-dark">Modernização e manutenção evolutiva:</strong> evolução contínua da aplicação web médica/odontológica, com foco na refatoração e desacoplamento de componentes legados.
               </li>
-              <li>
+              <li data-i18n="exp.buco.b2">
                 <strong class="text-text dark:text-text-dark">Engenharia e qualidade:</strong> aplicação rigorosa dos princípios SOLID e implementação de testes unitários para assegurar previsibilidade e confiabilidade em produção.
               </li>
             </ul>
 
             <div class="mt-3 text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, MySQL, PostgreSQL, Bootstrap, Git, Nginx.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, MySQL, PostgreSQL, Bootstrap, Git, Nginx.
             </div>
           </div>
 
@@ -322,11 +334,11 @@
       <!-- Seção Habilidades -->
       <section id="habilidades"
         class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
-        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6 w-full">
+        <h2 data-i18n="skills.title" class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6 w-full">
           Competências Técnicas
         </h2>
 
-        <p class="text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-10">
+        <p data-i18n="skills.intro" class="text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-10">
           Tecnologias, linguagens e ferramentas aplicadas diariamente na concepção, arquitetura e entrega de soluções escaláveis.
         </p>
 
@@ -412,43 +424,43 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
           
           <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
-            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Backend & Linguagens</h3>
-            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+            <h3 data-i18n="skills.cat1.title" class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Backend & Linguagens</h3>
+            <p data-i18n="skills.cat1.desc" class="text-sm text-text-subtle dark:text-text-subtle-dark">
               PHP (Laravel), Node.js, NestJS, TypeScript, JavaScript, Python, APIs REST, Arquitetura MVC e Modular.
             </p>
           </div>
 
           <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
-            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Bancos de Dados & Dados</h3>
-            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+            <h3 data-i18n="skills.cat2.title" class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Bancos de Dados & Dados</h3>
+            <p data-i18n="skills.cat2.desc" class="text-sm text-text-subtle dark:text-text-subtle-dark">
               MySQL, PostgreSQL, SQL Server, MongoDB, SQL avançado, modelagem de dados, otimização de queries, identificação de N+1 e índices.
             </p>
           </div>
 
           <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
-            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Frontend & Aplicações Web</h3>
-            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+            <h3 data-i18n="skills.cat3.title" class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Frontend & Aplicações Web</h3>
+            <p data-i18n="skills.cat3.desc" class="text-sm text-text-subtle dark:text-text-subtle-dark">
               React, TypeScript, PWA, IndexedDB, Livewire, Blade, componentes reutilizáveis, Tailwind CSS e Bootstrap.
             </p>
           </div>
 
           <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
-            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Engenharia de Software & Práticas</h3>
-            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+            <h3 data-i18n="skills.cat4.title" class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Engenharia de Software & Práticas</h3>
+            <p data-i18n="skills.cat4.desc" class="text-sm text-text-subtle dark:text-text-subtle-dark">
               SOLID, Design Patterns (Strategy, Factory, etc.), testes automatizados unitários, refatoração de sistemas e revisão de código.
             </p>
           </div>
 
           <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
-            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Infraestrutura & Observabilidade</h3>
-            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+            <h3 data-i18n="skills.cat5.title" class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Infraestrutura & Observabilidade</h3>
+            <p data-i18n="skills.cat5.desc" class="text-sm text-text-subtle dark:text-text-subtle-dark">
               Docker, AWS, Nginx, Git, Sentry, monitoramento, logs e métricas de desempenho.
             </p>
           </div>
 
           <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
-            <h3 class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Inteligência Artificial Aplicada</h3>
-            <p class="text-sm text-text-subtle dark:text-text-subtle-dark">
+            <h3 data-i18n="skills.cat6.title" class="text-lg font-bold text-brand dark:text-brand-dark mb-2">Inteligência Artificial Aplicada</h3>
+            <p data-i18n="skills.cat6.desc" class="text-sm text-text-subtle dark:text-text-subtle-dark">
               Desenvolvimento de software assistido por IA generativa, agentes autônomos, engenharia de prompt e automação de fluxos de engenharia.
             </p>
           </div>
@@ -461,7 +473,7 @@
       <!-- Seção Formação Acadêmica & Certificações -->
       <section id="formacao"
         class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
-        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-8 w-full">
+        <h2 data-i18n="edu.title" class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-8 w-full">
           Formação Acadêmica & Certificações
         </h2>
 
@@ -469,11 +481,11 @@
 
           <!-- Graduação -->
           <div>
-            <h3 class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Formação Acadêmica</h3>
+            <h3 data-i18n="edu.academicTitle" class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Formação Acadêmica</h3>
             <div class="p-6 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
               <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
-                <h4 class="text-xl sm:text-2xl font-bold text-text dark:text-text-dark">Bacharelado em Engenharia da Computação</h4>
-                <span class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2023 – 2027 (Previsão)</span>
+                <h4 data-i18n="edu.degree" class="text-xl sm:text-2xl font-bold text-text dark:text-text-dark">Bacharelado em Engenharia da Computação</h4>
+                <span data-i18n="edu.degreePeriod" class="text-sm sm:text-base font-semibold text-brand dark:text-brand-dark mt-1 sm:mt-0">2023 – 2027 (Previsão)</span>
               </div>
               <p class="text-base sm:text-lg font-medium text-text-subtle dark:text-text-subtle-dark">
                 Centro Universitário União das Américas (UNIAMÉRICA-DESCOMPLICA)
@@ -483,7 +495,7 @@
 
           <!-- Certificações -->
           <div>
-            <h3 class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Certificações & Qualificações</h3>
+            <h3 data-i18n="edu.certTitle" class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Certificações & Qualificações</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               
               <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
@@ -491,17 +503,17 @@
                   <h4 class="text-lg font-bold text-text dark:text-text-dark">Stripe Professional Payments Developer</h4>
                 </div>
                 <p class="text-sm font-semibold text-brand dark:text-brand-dark mb-2">Stripe</p>
-                <p class="text-xs text-text-subtle dark:text-text-subtle-dark">
+                <p data-i18n="edu.cert1.date" class="text-xs text-text-subtle dark:text-text-subtle-dark">
                   Validade: Junho de 2026 – Junho de 2028
                 </p>
               </div>
 
               <div class="p-5 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark">
                 <div class="flex justify-between items-baseline mb-1">
-                  <h4 class="text-lg font-bold text-text dark:text-text-dark">Desenvolvedor Web Full Stack</h4>
+                  <h4 data-i18n="edu.cert2.name" class="text-lg font-bold text-text dark:text-text-dark">Desenvolvedor Web Full Stack</h4>
                 </div>
-                <p class="text-sm font-semibold text-brand dark:text-brand-dark mb-2">Generation Brasil (Turma 52)</p>
-                <p class="text-xs text-text-subtle dark:text-text-subtle-dark">
+                <p data-i18n="edu.cert2.org" class="text-sm font-semibold text-brand dark:text-brand-dark mb-2">Generation Brasil (Turma 52)</p>
+                <p data-i18n="edu.cert2.desc" class="text-xs text-text-subtle dark:text-text-subtle-dark">
                   Concluído em Junho de 2022 • Competências principais: Java e React
                 </p>
               </div>
@@ -511,15 +523,15 @@
 
           <!-- Idiomas -->
           <div>
-            <h3 class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Idiomas</h3>
+            <h3 data-i18n="edu.langTitle" class="text-sm uppercase tracking-wider font-bold text-brand dark:text-brand-dark mb-4">Idiomas</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-4 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark flex justify-between items-center">
-                <span class="font-bold text-text dark:text-text-dark">Português</span>
-                <span class="text-sm font-medium text-text-subtle dark:text-text-subtle-dark">Nativo</span>
+                <span data-i18n="edu.lang1.name" class="font-bold text-text dark:text-text-dark">Português</span>
+                <span data-i18n="edu.lang1.level" class="text-sm font-medium text-text-subtle dark:text-text-subtle-dark">Nativo</span>
               </div>
               <div class="p-4 rounded-xl border border-border dark:border-border-dark bg-surface-raised dark:bg-surface-raised-dark flex justify-between items-center">
-                <span class="font-bold text-text dark:text-text-dark">Inglês</span>
-                <span class="text-sm font-medium text-text-subtle dark:text-text-subtle-dark">Intermediário (leitura e escrita técnica)</span>
+                <span data-i18n="edu.lang2.name" class="font-bold text-text dark:text-text-dark">Inglês</span>
+                <span data-i18n="edu.lang2.level" class="text-sm font-medium text-text-subtle dark:text-text-subtle-dark">Intermediário (leitura e escrita técnica)</span>
               </div>
             </div>
           </div>
@@ -531,11 +543,11 @@
       <!-- Seção Projetos -->
       <section id="projetos"
         class="min-h-screen flex flex-col justify-center items-start mb-12 border-b border-border dark:border-border-dark pb-12">
-        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6 w-full">
+        <h2 data-i18n="proj.title" class="text-2xl sm:text-4xl md:text-5xl font-bold text-text dark:text-text-dark border-b border-border dark:border-border-dark pb-3 mb-6 w-full">
           Projetos em Destaque
         </h2>
 
-        <p class="text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-10">
+        <p data-i18n="proj.intro" class="text-base sm:text-lg md:text-xl leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-10">
           Projetos autorais e soluções com foco em arquitetura consistente, qualidade de código, integração de APIs e performance.
         </p>
 
@@ -544,27 +556,27 @@
           <!-- Projeto Destaque: Sistema PDV para Lojas de Discos -->
           <div class="p-6 rounded-2xl border-2 border-brand dark:border-brand-dark bg-surface-raised dark:bg-surface-raised-dark">
             <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
-              <h3 class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark">
+              <h3 data-i18n="proj.pdv.title" class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark">
                 Sistema PDV para Lojas de Discos
               </h3>
-              <span class="text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded-full bg-brand/10 text-brand dark:text-brand-dark border border-brand/20 mt-1 sm:mt-0">
+              <span data-i18n="proj.pdv.badge" class="text-xs uppercase tracking-wider font-bold px-2.5 py-1 rounded-full bg-brand/10 text-brand dark:text-brand-dark border border-brand/20 mt-1 sm:mt-0">
                 Projeto Próprio em Desenvolvimento
               </span>
             </div>
             
-            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
+            <p data-i18n="proj.pdv.intro" class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-4">
               Concepção e desenvolvimento completo de um sistema de Ponto de Venda (PDV) sob medida para lojas independentes de discos de vinil. O projeto engloba:
             </p>
 
             <ul class="space-y-2 text-sm sm:text-base text-text-subtle dark:text-text-subtle-dark mb-4 list-disc list-inside">
-              <li>Modelagem relacional de dados e regras de negócio para gerenciamento de catálogo, controle fino de estoque e frente de caixa.</li>
-              <li>Integração robusta com a API pública do Discogs para consulta e enriquecimento automatizado dos metadados de lançamentos e edições de vinil.</li>
-              <li>Arquitetura modular no backend para desacoplamento de domínios e facilidade de manutenção e evolução do produto.</li>
-              <li>Interfaces amigáveis e reativas no frontend para agilidade nas operações de venda.</li>
+              <li data-i18n="proj.pdv.b1">Modelagem relacional de dados e regras de negócio para gerenciamento de catálogo, controle fino de estoque e frente de caixa.</li>
+              <li data-i18n="proj.pdv.b2">Integração robusta com a API pública do Discogs para consulta e enriquecimento automatizado dos metadados de lançamentos e edições de vinil.</li>
+              <li data-i18n="proj.pdv.b3">Arquitetura modular no backend para desacoplamento de domínios e facilidade de manutenção e evolução do produto.</li>
+              <li data-i18n="proj.pdv.b4">Interfaces amigáveis e reativas no frontend para agilidade nas operações de venda.</li>
             </ul>
 
             <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> NestJS, TypeScript, React, PostgreSQL, TypeORM, APIs REST.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> NestJS, TypeScript, React, PostgreSQL, TypeORM, <span data-i18n="common.restApis">APIs REST</span>.
             </p>
           </div>
 
@@ -580,11 +592,11 @@
                 </h3>
               </a>
             </div>
-            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+            <p data-i18n="proj.cartola.desc" class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
               Ferramenta web para análise estatística e visualização de desempenho de jogadores do Cartola FC, auxiliando na tomada de decisão estratégica de escalação.
             </p>
             <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> Laravel, Inertia.js, React, Tailwind CSS, MySQL.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> Laravel, Inertia.js, React, Tailwind CSS, MySQL.
             </p>
           </div>
 
@@ -600,11 +612,11 @@
                 </h3>
               </a>
             </div>
-            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+            <p data-i18n="proj.yt.desc" class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
               Ferramenta de processamento de linguagem natural e inteligência artificial para transcrição, síntese e extração rápida de tópicos-chave de vídeos do YouTube.
             </p>
             <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> Node.js, Inteligência Artificial / LLMs, APIs REST.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> Node.js, <span data-i18n="proj.yt.ai">Inteligência Artificial / LLMs</span>, <span data-i18n="common.restApis">APIs REST</span>.
             </p>
           </div>
 
@@ -620,11 +632,11 @@
                 </h3>
               </a>
             </div>
-            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+            <p data-i18n="proj.mary.desc" class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
               Conjunto estilizado e acessível de componentes Blade para Livewire 3 utilizando daisyUI e Tailwind CSS para acelerar o desenvolvimento de interfaces no Laravel.
             </p>
             <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, Livewire 3, Tailwind CSS, Blade.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, Livewire 3, Tailwind CSS, Blade.
             </p>
           </div>
 
@@ -633,18 +645,18 @@
             <div class="flex flex-col sm:flex-row justify-between sm:items-baseline mb-2">
               <a href="https://github.com/felipe-silveira-dev/crm" target="_blank" rel="noopener noreferrer" class="hover:underline">
                 <h3 class="text-xl sm:text-2xl font-bold text-brand dark:text-brand-dark flex items-center">
-                  CRM - Gestão de Clientes
+                  <span data-i18n="proj.crm.title">CRM - Gestão de Clientes</span>
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
                 </h3>
               </a>
             </div>
-            <p class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
+            <p data-i18n="proj.crm.desc" class="text-base sm:text-lg leading-relaxed text-text-subtle dark:text-text-subtle-dark mb-3">
               Aplicação voltada para gerenciamento comercial, pipeline de vendas e acompanhamento completo do ciclo de vida de clientes e oportunidades.
             </p>
             <p class="text-xs sm:text-sm text-text-subtle dark:text-text-subtle-dark">
-              <strong class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, MySQL, APIs REST.
+              <strong data-i18n="common.technologies" class="text-text dark:text-text-dark">Tecnologias:</strong> PHP, Laravel, MySQL, <span data-i18n="common.restApis">APIs REST</span>.
             </p>
           </div>
 
@@ -684,6 +696,151 @@
         sunIcon.style.display = 'none';
       }
     });
+
+    // Script simples de idioma (PT / EN)
+    const translationsEN = {
+      'meta.description': 'Portfolio of Felipe Silveira - Software Engineer | PHP, Laravel, Node.js, NestJS, React, TypeScript | SQL, Databases, Architecture & AI.',
+      'nav.tagline': 'Backend, Data & Artificial Intelligence',
+      'nav.about': 'About',
+      'nav.experience': 'Experience',
+      'nav.skills': 'Skills',
+      'nav.education': 'Education & Certifications',
+      'nav.projects': 'Projects',
+      'nav.resume': 'My Resume (PDF)',
+
+      'about.headline': 'Software Engineer | PHP, Laravel, Node.js, React & TypeScript | SQL & Databases | Software Architecture | AI-Assisted Development',
+      'about.location': 'Jundiaí – SP, Brazil',
+      'about.p1': 'I am a technology professional with approximately <strong class="text-text dark:text-text-dark font-semibold">4 years of experience</strong> in software development, working directly on building, evolving, and maintaining robust web applications and high-scale APIs.',
+      'about.p2': 'Throughout my career, I have tackled complex software engineering challenges: from designing and delivering new features to deep performance bottleneck investigations, resolving <strong class="text-text dark:text-text-dark font-semibold">N+1</strong> query issues, optimizing complex SQL queries, and strategically refactoring legacy systems.',
+      'about.p3': 'I have solid proficiency in <strong class="text-text dark:text-text-dark font-semibold">PHP, Laravel, Node.js, NestJS, React, and TypeScript</strong>, along with strong experience in relational and NoSQL database modeling and administration, including <strong class="text-text dark:text-text-dark font-semibold">MySQL, PostgreSQL, SQL Server, and MongoDB</strong>.',
+      'about.p4': 'My practical background includes developing solutions with <strong class="text-text dark:text-text-dark font-semibold">PWAs, offline synchronization and local storage (IndexedDB)</strong>, as well as integrating APIs and video streaming services.',
+      'about.p5': 'Currently, I am deepening my knowledge in <strong class="text-text dark:text-text-dark font-semibold">Computer Engineering</strong>, systems architecture, and Artificial Intelligence. I integrate <strong class="text-text dark:text-text-dark font-semibold">generative AI and autonomous agent</strong> tools into my continuous development workflow, accelerating requirements analysis, implementation, unit/integration testing, refactoring, and technical documentation.',
+      'about.p6': 'I enjoy understanding how things work under the hood, investigating complex problems, and building solutions that deliver real value to users and the business.',
+      'about.interestsTitle': 'Core Interests',
+      'about.int.se': 'Software Engineering',
+      'about.int.arch': 'Software Architecture',
+      'about.int.db': 'Databases & SQL',
+      'about.int.ai': 'Artificial Intelligence & Agents',
+      'about.int.auto': 'Automation',
+      'about.int.dist': 'Distributed Systems',
+
+      'common.technologies': 'Technologies:',
+      'common.restApis': 'REST APIs',
+
+      'exp.title': 'Work Experience',
+      'exp.eduzz.role': 'Full Stack Developer',
+      'exp.eduzz.period': '2022 – Present',
+      'exp.eduzz.intro': 'Development, evolution, and maintenance of a high-scale web ecosystem for the digital marketing and education sectors.',
+      'exp.eduzz.b1': '<strong class="text-text dark:text-text-dark">Performance optimization:</strong> identification and resolution of critical N+1 query issues, SQL query optimization, and measurable improvements in database performance under load.',
+      'exp.eduzz.b2': '<strong class="text-text dark:text-text-dark">Systems refactoring:</strong> restructuring core features ("Core") and high-latency endpoints using Design Patterns—with emphasis on <strong class="text-brand dark:text-brand-dark">Strategy</strong>—and SOLID principles to improve organization, maintainability, and operational efficiency.',
+      'exp.eduzz.b3': '<strong class="text-text dark:text-text-dark">Application development:</strong> implementing and evolving new features, REST APIs, and interfaces using PHP, Laravel, Node.js, NestJS, React, and TypeScript.',
+      'exp.eduzz.b4': '<strong class="text-text dark:text-text-dark">Data engineering:</strong> writing complex analytical SQL queries, handling large data volumes, analyzing relationships, modeling, index tuning, and evolving relational and NoSQL database structures.',
+      'exp.eduzz.b5': '<strong class="text-text dark:text-text-dark">Systems integration:</strong> designing and maintaining APIs and resilient integrations across microservices and multiple persistence technologies.',
+      'exp.eduzz.b6': '<strong class="text-text dark:text-text-dark">Artificial Intelligence:</strong> applying generative AI tools and autonomous agents to support requirements analysis, implementation, test coverage, code review, and documentation.',
+
+      'exp.alpa.role': 'Educational Platform Development',
+      'exp.alpa.period': 'Professional Experience',
+      'exp.alpa.b1': '<strong class="text-text dark:text-text-dark">React PWA application:</strong> development of a responsive progressive web app focused on fast and seamless access to educational content.',
+      'exp.alpa.b2': '<strong class="text-text dark:text-text-dark">Offline storage & IndexedDB:</strong> implementation of local storage and caching mechanisms enabling video content download and playback without an internet connection.',
+      'exp.alpa.b3': '<strong class="text-text dark:text-text-dark">Node.js APIs:</strong> development of REST endpoints for data orchestration and user authentication.',
+      'exp.alpa.b4': '<strong class="text-text dark:text-text-dark">Connectivity troubleshooting:</strong> investigation and resolution of synchronization failures, intermittent connectivity issues, and download queue concurrency.',
+      'exp.alpa.video': 'Video Integration',
+
+      'exp.buco.role': 'Full Stack Developer',
+      'exp.buco.b1': '<strong class="text-text dark:text-text-dark">Modernization & evolutionary maintenance:</strong> continuous evolution of a medical/dental web application, focused on refactoring and decoupling legacy components.',
+      'exp.buco.b2': '<strong class="text-text dark:text-text-dark">Engineering & quality:</strong> strict application of SOLID principles and unit testing to ensure predictability and reliability in production.',
+
+      'skills.title': 'Technical Skills',
+      'skills.intro': 'Technologies, languages, and tools applied daily in designing, architecting, and delivering scalable solutions.',
+      'skills.cat1.title': 'Backend & Languages',
+      'skills.cat1.desc': 'PHP (Laravel), Node.js, NestJS, TypeScript, JavaScript, Python, REST APIs, MVC & Modular Architecture.',
+      'skills.cat2.title': 'Databases & Data',
+      'skills.cat2.desc': 'MySQL, PostgreSQL, SQL Server, MongoDB, advanced SQL, data modeling, query optimization, N+1 detection, and indexing.',
+      'skills.cat3.title': 'Frontend & Web Apps',
+      'skills.cat3.desc': 'React, TypeScript, PWA, IndexedDB, Livewire, Blade, reusable components, Tailwind CSS, and Bootstrap.',
+      'skills.cat4.title': 'Software Engineering & Practices',
+      'skills.cat4.desc': 'SOLID, Design Patterns (Strategy, Factory, etc.), automated unit testing, systems refactoring, and code review.',
+      'skills.cat5.title': 'Infrastructure & Observability',
+      'skills.cat5.desc': 'Docker, AWS, Nginx, Git, Sentry, monitoring, logs, and performance metrics.',
+      'skills.cat6.title': 'Applied Artificial Intelligence',
+      'skills.cat6.desc': 'AI-assisted software development with generative AI, autonomous agents, prompt engineering, and engineering workflow automation.',
+
+      'edu.title': 'Education & Certifications',
+      'edu.academicTitle': 'Academic Education',
+      'edu.degree': 'B.Sc. in Computer Engineering',
+      'edu.degreePeriod': '2023 – 2027 (Expected)',
+      'edu.certTitle': 'Certifications & Credentials',
+      'edu.cert1.date': 'Valid: June 2026 – June 2028',
+      'edu.cert2.name': 'Full Stack Web Developer',
+      'edu.cert2.org': 'Generation Brasil (Cohort 52)',
+      'edu.cert2.desc': 'Completed June 2022 • Core skills: Java and React',
+      'edu.langTitle': 'Languages',
+      'edu.lang1.name': 'Portuguese',
+      'edu.lang1.level': 'Native',
+      'edu.lang2.name': 'English',
+      'edu.lang2.level': 'Intermediate (technical reading & writing)',
+
+      'proj.title': 'Featured Projects',
+      'proj.intro': 'Personal projects and solutions focused on consistent architecture, code quality, API integration, and performance.',
+      'proj.pdv.title': 'POS System for Record Stores',
+      'proj.pdv.badge': 'Personal Project in Development',
+      'proj.pdv.intro': 'Design and full-stack development of a custom Point of Sale (POS) system for independent vinyl record stores. The project includes:',
+      'proj.pdv.b1': 'Relational data modeling and business rules for catalog management, granular inventory control, and checkout operations.',
+      'proj.pdv.b2': 'Robust integration with the public Discogs API to query and automatically enrich vinyl release and edition metadata.',
+      'proj.pdv.b3': 'Modular backend architecture for domain decoupling, maintainability, and smooth product evolution.',
+      'proj.pdv.b4': 'Clean, reactive frontend interfaces built for fast day-to-day sales operations.',
+      'proj.cartola.desc': 'Web tool for statistical analysis and performance visualization of Cartola FC players, supporting strategic lineup decisions.',
+      'proj.yt.desc': 'NLP and AI-powered tool for transcribing, summarizing, and quickly extracting key takeaways from YouTube videos.',
+      'proj.yt.ai': 'Artificial Intelligence / LLMs',
+      'proj.mary.desc': 'Styled, accessible Blade component suite for Livewire 3 using daisyUI and Tailwind CSS to accelerate Laravel UI development.',
+      'proj.crm.title': 'CRM - Customer Management',
+      'proj.crm.desc': 'Application focused on commercial management, sales pipelines, and end-to-end customer and opportunity lifecycle tracking.'
+    };
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const ptMetaDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+    const i18nElements = document.querySelectorAll('[data-i18n]');
+    const ptCache = {};
+    i18nElements.forEach((el) => {
+      ptCache[el.dataset.i18n] = el.innerHTML;
+    });
+
+    const langButtons = document.querySelectorAll('[data-set-lang]');
+    const activeClasses = ['bg-brand', 'text-white', 'dark:bg-brand-dark', 'dark:text-surface-dark'];
+    const inactiveClasses = ['text-text-subtle', 'dark:text-text-subtle-dark', 'hover:text-text', 'dark:hover:text-text-dark'];
+
+    function setLanguage(lang) {
+      const targetLang = lang === 'en' ? 'en' : 'pt';
+      document.documentElement.lang = targetLang === 'en' ? 'en' : 'pt-br';
+
+      if (metaDesc) {
+        metaDesc.setAttribute('content', targetLang === 'en' ? translationsEN['meta.description'] : ptMetaDesc);
+      }
+
+      i18nElements.forEach((el) => {
+        const key = el.dataset.i18n;
+        if (targetLang === 'en' && translationsEN[key]) {
+          el.innerHTML = translationsEN[key];
+        } else if (ptCache[key] !== undefined) {
+          el.innerHTML = ptCache[key];
+        }
+      });
+
+      langButtons.forEach((btn) => {
+        const isActive = btn.dataset.setLang === targetLang;
+        btn.classList.remove(...(isActive ? inactiveClasses : activeClasses));
+        btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
+      localStorage.lang = targetLang;
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
+    });
+
+    setLanguage(localStorage.lang === 'en' ? 'en' : 'pt');
   </script>
 
 </body>
